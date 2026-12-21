@@ -1,212 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InvestFloridaNow | Turnkey Investment Deals</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      color: #222;
-      background: #f4f7f9;
-      line-height: 1.6;
-    }
-    header {
-      background-color: #001f2e;
-      padding: 20px 40px;
-      color: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    header h1 {
-      font-size: 1.6rem;
-    }
-    nav {
-      display: flex;
-      gap: 20px;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-    nav a:hover {
-      color: #00bcd4;
-    }
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      cursor: pointer;
-    }
-    .bar {
-      height: 3px;
-      width: 25px;
-      background-color: white;
-      margin: 4px 0;
-    }
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        background-color: #001f2e;
-      }
-      nav.active {
-        display: flex;
-      }
-      .menu-toggle {
-        display: flex;
-      }
-    }
-    .hero {
-      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
-      height: 500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: white;
-      padding: 0 20px;
-    }
-    .hero h2 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      font-size: 1.2rem;
-      max-width: 700px;
-    }
-    .cta-button {
-      margin-top: 20px;
-      display: inline-block;
-      padding: 12px 24px;
-      background-color: #00bcd4;
-      color: white;
-      border: none;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background 0.3s ease;
-    }
-    .cta-button:hover {
-      background-color: #009cb0;
-    }
-    .section {
-      padding: 60px 20px;
-      max-width: 1200px;
-      margin: auto;
-      text-align: center;
-    }
-    .features {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 30px;
-      justify-content: center;
-      margin-top: 30px;
-    }
-    .feature {
-      background: white;
-      padding: 30px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      flex: 1 1 280px;
-    }
-    .feature h4 {
-      font-size: 1.25rem;
-      color: #004c73;
-      margin-bottom: 10px;
-    }
-    .cta {
-      background: #001f2e;
-      color: white;
-      padding: 60px 20px;
-      text-align: center;
-    }
-    .cta h3 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-    .cta p {
-      font-size: 1.1rem;
-      margin-bottom: 20px;
-    }
-    footer {
-      background: #001821;
-      color: white;
-      text-align: center;
-      padding: 30px 20px;
-      font-size: 0.9rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvestFloridaNow | Florida rental property buy box</title>
+<meta name="description" content="Define your Florida rental property criteria, compare sample homes and save a buy box to share with your local team.">
+<link rel="stylesheet" href="site.css">
+<script defer src="rentals.js"></script><script defer src="app.js"></script>
 </head>
 <body>
-  <header>
-    <h1>InvestFloridaNow</h1>
-    <div class="menu-toggle" onclick="toggleMenu()">
-      <div class="bar"></div>
-      <div class="bar"></div>
-      <div class="bar"></div>
-    </div>
-    <nav id="nav">
-      <a href="index.html">Home</a>
-      <a href="how-it-works.html">How It Works</a>
-      <a href="sample-deals.html">Sample Deals</a>
-      <a href="investor-resources.html">Investor Resources</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="st-augustine-location-map.html">Location Map</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <div>
-      <h2>Your Partner in Turnkey Real Estate Investing</h2>
-      <p>Helping out-of-state investors source, analyze, and acquire cash-flowing rental properties in high-yield markets — tailored to your unique goals and criteria.</p>
-      <a href="sample-deals.html" class="cta-button">View Sample Deals</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <h3>Why Work With Us?</h3>
-    <div class="features">
-      <div class="feature">
-        <h4>🎯 Personalized Buy Box</h4>
-        <p>We tailor property sourcing to your investment preferences — price, condition, neighborhood type, yield goals, and more. Your strategy drives our search.</p>
-      </div>
-      <div class="feature">
-        <h4>📍 Florida Market Experts</h4>
-        <p>We specialize in high-yield Florida markets like Jacksonville, St. Augustine, Palm Coast, and Gainesville — where strong rent returns meet year-round demand.</p>
-      </div>
-      <div class="feature">
-        <h4>🤝 Investor Concierge</h4>
-        <p>From deal analysis to Property Management introductions, we handle the heavy lifting so you can invest with confidence from anywhere.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <h3>Want to Start Receiving Deals?</h3>
-    <p>Join our investor list to get handpicked properties based on your specific investment goals.</p>
-    <a href="contact.html" class="cta-button">Join Our List</a>
-  </section>
-
-  <footer>
-    &copy; 2025 InvestFloridaNow — Powered by Local Experts Nationwide
-  </footer>
-
-  <script>
-    function toggleMenu() {
-      const nav = document.getElementById('nav');
-      nav.classList.toggle('active');
-    }
-  </script>
-</body>
-</html>
+<div class="hero" id="top">
+<header class="wrap">
+<a class="brand" href="#top"><svg viewBox="0 0 50 44" width="45" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 23a20 20 0 0 1 40 0M12 23a13 13 0 0 1 26 0M19 23a6 6 0 0 1 12 0M2 28q10 -5 23 0t23 0M6 35q8 -4 19 0t19 0"/></svg>InvestFlorida<span>Now</span></a>
+<nav id="nav"><a href="#how">How it works</a><a href="#examples">Rentals</a><a href="#faq">FAQs</a></nav>
+<button class="outline" id="mine">My buy box <i data-i="bookmark"></i></button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
+</header>
+<div class="wrap intro">
+<div class="tag"><b></b> Florida rental investing</div>
+<h1>Florida real estate,<br><em>on your terms.</em></h1>
+<p>Set your criteria, compare rental income and share a clear buying plan with your local team.</p>
+</div>
+</div>
+<main class="wrap">
+<form id="quick">
+<label><span><i data-i="pin"></i>Market</span><select name="market" aria-label="Market"></select></label>
+<label><span><i data-i="house"></i>Property type</span><select name="type" aria-label="Property type"></select></label>
+<label><span><i data-i="wallet"></i>Max price</span><select name="price" aria-label="Max price"><option value="">Any price</option></select></label>
+<button class="primary">Build my buy box <i data-i="arrow"></i></button>
+</form>
+<section id="how">
+<div class="tag"><b></b>How it works</div>
+<h2>Start with your buy box.</h2>
+<div class="grid">
+<article><i data-i="sliders"></i><h3>Set your criteria</h3><p>Choose a market, property type and budget. Add your minimum rent, bedroom count and renovation preferences.</p></article>
+<article><i data-i="search"></i><h3>Check the fit</h3><p>See which rentals meet your requirements and exactly where the others fall short.</p></article>
+<article><i data-i="people"></i><h3>Bring in your team</h3><p>Share your saved criteria with your agent, title company and property manager so everyone knows what you’re looking for.</p></article>
+</div>
+</section>
+<section id="examples">
+<div class="tag"><b></b>Buy box preview</div>
+<h2 id="resultsTitle">Compare sample properties.</h2>
+<p id="source">These fictional examples are for practice. Prices and rents are illustrative.</p>
+<div class="row"><strong id="status" aria-live="polite"></strong><button class="outline" id="edit">Edit criteria <i data-i="sliders"></i></button></div>
+<div id="list"></div>
+</section>
+<section id="faq">
+<div class="tag"><b></b>FAQs</div>
+<h2>Common questions.</h2>
+<details><summary>What is a buy box?</summary><p>A buy box is a list of requirements for a property you would consider buying. For example, you might want a move-in ready house in Jacksonville with at least three bedrooms for $350,000 or less.</p></details>
+<details><summary>Can I receive live deals or referrals?</summary><p>Live property sourcing and professional introductions are unavailable. You can download your criteria and send them to professionals you choose.</p></details>
+<details><summary>Where is my buy box saved?</summary><p>Your selections stay in this browser when local storage is available. Use My buy box to download a copy or clear your saved criteria. No account or contact details are required.</p></details>
+<details><summary>How should I use the rent figures?</summary><p>Rents are gross monthly amounts. For a real property, verify local rent comparisons, operating expenses, insurance, taxes, financing and vacancy before estimating cash flow.</p></details>
+</section>
+</main>
+<footer><div class="wrap row"><a href="#top">© InvestFloridaNow</a><a href="st-augustine-location-map.html">St. Augustine map ↗</a></div></footer>
+<dialog aria-labelledby="heading">
+<form id="builder">
+<div class="row"><h2 id="heading">My buy box</h2><button type="button" id="close" aria-label="Close">×</button></div>
+<p id="notice">Saved in this browser only. No contact information required.</p>
+<div id="fields">
+<label>Market<select name="market"></select></label>
+<label>Property type<select name="type"></select></label>
+<label>Max price ($)<input name="price" type="number" min="1" max="999999999" placeholder="Any price"></label>
+<label>Min monthly rent ($)<input name="rent" type="number" min="0" max="9999999" placeholder="Any rent"></label>
+<label>Min bedrooms<select name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+<label>Condition<select name="condition"><option value="">Any condition</option><option>Move-in ready</option><option>Light rehab</option><option>Major rehab</option></select></label>
+</div>
+<div id="count" aria-live="polite"></div>
+<button class="primary" id="save">Save & compare <i data-i="arrow"></i></button>
+<div class="row"><button id="clear" type="button">Clear criteria</button><button id="download" type="button">Download buy box ↓</button></div>
+</form></dialog>
+<dialog aria-label="Investment scenario"><form id="model"><div class="row"><h2>Run the numbers</h2><button type="button" aria-label="Close" id="dismiss">×</button></div><p id="scenario"></p><div class="inputs"></div><p>Include taxes, insurance, maintenance, management and HOA fees in expenses. Assumes a 30-year fixed loan. Excludes upfront costs, major repairs and income tax.</p><div id="estimate" aria-live="polite"></div><p>Illustrative assumptions only. Target price is a calculation, not an offer or valuation.</p></form></dialog>
+</body></html>
