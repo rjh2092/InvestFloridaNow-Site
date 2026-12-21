@@ -160,3 +160,10 @@ textarea{width:100%;font:16px Arial;color:inherit;border-radius:13px;padding:16p
 #shareLabel input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
 #preview{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Arial}
 @media(max-width:440px){#examples .tools #brief{font-size:13px;padding:11px 12px}}
+#channels{display:inline-flex;margin:24px 0 10px;padding:4px;border-radius:30px;background:#e6ebe1;max-width:100%}
+#channels button{border-radius:26px;padding:12px 22px;font-size:15px}
+#channels button[aria-pressed=true]{background:var(--ink);color:white}
+#guide{font-size:14px}
+.kind{position:absolute;top:16px;left:14px;padding:5px 11px;border-radius:20px;font-weight:bold;font-size:12px;background:white}
+.kind.sale{background:var(--accent)}
+@media(max-width:500px){#channels{display:flex}#channels button{flex:1;white-space:nowrap;font-size:12px;padding:11px 4px}}

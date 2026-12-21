@@ -12,14 +12,14 @@
 <div class="hero" id="top">
 <header class="wrap">
 <a class="brand" href="#top"><svg viewBox="0 0 50 44" width="45" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 23a20 20 0 0 1 40 0M12 23a13 13 0 0 1 26 0M19 23a6 6 0 0 1 12 0M2 28q10 -5 23 0t23 0M6 35q8 -4 19 0t19 0"/></svg>InvestFlorida<span>Now</span></a>
-<nav id="nav"><a href="#how">How it works</a><a href="#examples">Rentals</a><a href="#rules">Restrictions</a></nav>
+<nav id="nav"><a href="#how">How it works</a><a href="#examples">Properties</a><a href="#rules">Restrictions</a></nav>
 <button class="outline" id="mine">My buy box <i data-i="bookmark"></i></button>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu">☰</button>
 </header>
 <div class="wrap intro">
 <div class="tag"><b></b> Florida rental investing</div>
 <h1>Florida real estate,<br><em>on your terms.</em></h1>
-<p>Start with the cash you have. Compare Florida rentals, explore financing and see what’s left each month.</p>
+<p>Start with the cash you have. Compare Florida properties, explore financing and see what’s left each month.</p>
 </div>
 </div>
 <main class="wrap">
@@ -43,6 +43,7 @@
 <div class="tag"><b></b>Buy box preview</div>
 <h2 id="resultsTitle">Compare sample properties.</h2>
 <p id="source">These fictional examples are for practice. Images are AI illustrations. Prices, rents and HOA details are hypothetical. The same cost assumptions apply to every home until you adjust them under Run numbers.</p>
+<div id="channels" aria-label="Property source" role="group"><button data-source="">All properties</button><button data-source="sale">For sale</button><button data-source="rental">Rental leads</button></div><p id="guide"></p>
 <div class="row"><strong id="status" aria-live="polite"></strong><button class="outline" id="edit">Edit criteria <i data-i="sliders"></i></button></div>
 <div id="plan"></div>
 <div class="row tools"><button id="savedOnly">Saved homes (0)</button><button id="brief">Request a review ↗︎</button></div>
@@ -57,6 +58,7 @@
 <section id="faq">
 <div class="tag"><b></b>FAQs</div>
 <h2>Common questions.</h2>
+<details><summary>How do sale listings and rental leads differ?</summary><p>For a sale listing, the buy box uses the asking price and estimated long-term rent. For a rental lead, it uses an estimated property value and the advertised rent. A rental listing alone does not indicate a willing seller. Confirm availability, rents and expenses before making an offer.</p></details>
 <details><summary>Can I rent a home by the night?</summary><p>Check the exact jurisdiction and zoning district, minimum stay, local registration, state licensing and association or hotel restrictions. A rental ad does not establish permission. For example, see <a href="https://www.citystaug.com/830/Short-Term-Rentals"><u>St. Augustine’s rental rules</u></a>. Verified only requires a review within the last 90 days for your chosen use, including association and licensing checks. This is our screening window. Reconfirm before committing.</p></details>
 <details><summary>What is a buy box?</summary><p>A buy box is a list of requirements for a property you would consider buying. For example, you might want a move-in ready house in Jacksonville with at least three bedrooms for $350,000 or less.</p></details>
 <details><summary>What happens when I request a review?</summary><p>Choose the help you want and open a draft email to InvestFloridaNow. Review the details and send it from your email account. Sample homes are fictional. A request does not reserve a property or arrange a loan.</p></details>
@@ -75,6 +77,7 @@
 <p>Editable examples. Use actual quotes when available.</p><div class="inputs" id="assumptions"></div>
 <p>Include taxes, insurance, association dues, maintenance and management in monthly expenses. Exclude any fees already entered above. Set repairs and furnishing costs for each home under Run numbers.</p></details>
 <details open><summary>Property criteria</summary><div id="fields">
+<label>Property source<select name="channel"><option value="">All properties</option><option value="sale">For sale</option><option value="rental">Rental leads</option></select></label>
 <label>Rental strategy<select name="strategy"></select></label>
 <label>Association<select name="hoa"><option value="">Any association</option><option>No HOA</option><option>HOA</option><option>Condo association</option><option>Unknown</option></select></label>
 <label>Planned stay (nights)<input name="stay" type="number" min="1" max="9999" required></label>

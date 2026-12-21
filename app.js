@@ -22,6 +22,23 @@ const homes=feed ? feed.rows : [
  ['Gainesville','Single-family',220000,1950,3,'Major rehab']
  ,['St. Augustine','Condotel',240000,0,1,'Move-in ready']
 ]
+// Demo records have no source listing. Keep their original positions for existing shortlists.
+if(!feed){
+ for(const [id,days,low,high] of [[0,12,2130,2540],[2,36,2230,2750],[3,8,1500,1770],[6,55,3250,3860],[8,29,null,null]]){
+  homes[id][8]=days
+  homes[id][9]={channel:'sale',rentLow:low,rentHigh:high}
+ }
+}
+const isSale=h=>h.meta?.channel==='sale'
+const channelName=h=>isSale(h)?'For sale':'Rental lead'
+const sourceNames={'':'All properties',sale:'For sale',rental:'Rental leads'}
+function priceText(h){
+ return (isSale(h)?'List price ':feed?'AVM ':'Est. value ')+cash(h.price)
+}
+function rentText(h){
+ if(!h.rent)return 'Operator income scenario'
+ return (isSale(h)?'Est. long-term rent ':'Asking rent ')+cash(h.rent)+'/mo'
+}
 const types=['Single-family','Townhouse','Condo','Duplex','Condotel']
 const cashField=quick.elements.capital
 cashField.oninput=()=>{
@@ -62,13 +79,13 @@ const params=[['down','Down payment (%)',1,100],['rate','Loan rate (%)',0,100],[
 for(const field of params)input($('assumptions'),...field)
 for(const field of [['night','Nightly rate ($)'],['occupancy','Occupancy (%)',0,100],['fees','Booking & operator (%)',0,100],['furnished','Furnished rent ($/mo)']])input($('stay'),...field)
 if(feed){
- $('resultsTitle').textContent='Rental market snapshot'
- $('source').textContent='RentCast · Retrieved '+feed.date+'. Rental listings with automated value estimates. No sale or owner interest implied. Budget uses the AVM estimate. Alternative rental income is hypothetical.'
+ $('resultsTitle').textContent='Florida property snapshot'
+ $('source').textContent='RentCast · Retrieved '+feed.date+'. Availability may change. Confirm current status before pursuing a home. Alternative rental income is hypothetical.'
  form.elements.condition.disabled=true
  form.elements.condition.parentElement.hidden=true
 }
 const values=f=>Object.fromEntries(Array.from(f.elements).filter(el=>el.name&&(!el.disabled||el.name==='rate'||el.name==='years')).map(el=>[el.name,el.value]))
-const key='ifn-box-v1',favKey='ifn-list-'+(feed?feed.date:'demo')
+const key='ifn-box-v1',favKey='ifn-list-'+(feed?(feed.batch||feed.date):'demo')
 let box={},saved=new Set(),only=false,storage=true
 try{
  box=JSON.parse(localStorage.getItem(key))||{}
@@ -87,7 +104,19 @@ function controls(f,b){
  }
 }
 const compare=data=>matchProperties(data,homes,!!feed)
-const summary=b=>compare(b).filter(h=>!h.reasons.length).length+' of '+homes.length+(feed?' rentals fit':' samples fit')
+function selected(h,b){
+ return !b.channel||(isSale(h)?'sale':'rental')===b.channel
+}
+function summary(b){
+ const pool=compare(b).filter(h=>selected(h,b))
+ return pool.filter(h=>!h.reasons.length).length+' of '+pool.length+(feed?' properties fit':' samples fit')
+}
+for(const button of $('channels').children)button.onclick=()=>{
+ box.channel=button.dataset.source
+ only=false
+ persist()
+ render()
+}
 function update(){
  const b={...defaults,...values(form)}
  controls(form,b)
@@ -200,12 +229,15 @@ function render(){
  list.replaceChildren()
  $('brief').textContent='Request a review ↗︎'
  
- const result=compare(b).filter(h=>only?saved.has(h.id):(!b.verify||(h.verified&&h.review.minimumStay<=+b.stay))&&((h.type==='Condotel')===(b.strategy===modes[4])))
+ for(const el of $('channels').children)el.setAttribute('aria-pressed',!only&&el.dataset.source===(b.channel||''))
+ $('guide').textContent=only?'Your saved homes across all sources.':b.channel==='sale'?'The list price sets your budget test. Long-term rent is estimated.':b.channel==='rental'?'These homes are advertised for rent. The estimated value is for planning only. Owner interest is unknown.':'For sale uses list price. Rental leads use estimated value and may have no seller interest.'
+ const result=compare(b).filter(h=>only?saved.has(h.id):selected(h,b)&&(!b.verify||(h.verified&&h.review.minimumStay<=+b.stay))&&((h.type==='Condotel')===(b.strategy===modes[4])))
  if(only)$('status').textContent='All saved homes · '+result.length
- if(!result.length)list.append(node('p',b.verify?'No documented matches for this strategy. Change Use verification to include unverified homes.':only?'No saved homes for this strategy.':'No homes for this strategy.','empty'))
+ if(!result.length)list.append(node('p',b.verify?'No documented matches for this strategy. Change Use verification to include unverified homes.':only?'No saved homes.':'No properties for this source and strategy. Try another filter.','empty'))
  for(const h of result){
   const item=node('article',null,'home')
   const photo=imageFor(h)
+  photo.append(node('span',(feed?'':'Sample · ')+channelName(h),'kind '+(isSale(h)?'sale':'rental')))
   const star=node('button',saved.has(h.id)?'♥':'♡','favorite')
   star.setAttribute('aria-label','Save '+h.city+' '+h.type)
   star.setAttribute('aria-pressed',saved.has(h.id))
@@ -213,8 +245,11 @@ function render(){
   photo.append(star)
   const body=node('div',null,'body')
   body.append(node('small',h.type+' · '+h.beds+' bed · '+h.hoa),node('h3',h.city+', FL'))
-  body.append(node('p',(feed?'AVM ':'Example ')+cash(h.price)+' · '+(feed?h.days+' days listed':h.condition)))
-  if(feed)body.append(node('small',cash(h.low)+' to '+cash(h.high)+' · Asking '+cash(h.rent)+'/mo'))
+  body.append(node('p',priceText(h)+(Number.isInteger(h.days)?' · '+h.days+' days listed':'')+(feed?'':' · '+h.condition)))
+  body.append(node('small',rentText(h)))
+  if(isSale(h)&&h.meta.rentLow&&h.meta.rentHigh)body.append(node('small','Rent range '+cash(h.meta.rentLow)+' to '+cash(h.meta.rentHigh)+'/mo'))
+  if(h.meta?.hoaFee)body.append(node('small','Reported dues '+cash(h.meta.hoaFee)+'/mo · Check expense assumptions'))
+  if(feed&&!isSale(h))body.append(node('small','Value range '+cash(h.low)+' to '+cash(h.high)))
   const metrics=node('div',null,'metrics')
   metrics.append(metric('Cash incl. reserve',cash(h.p.required)),metric('Cash flow / mo',cash(h.p.flow)),metric('Gross / mo',cash(h.p.gross)),metric('Cap rate',(1200*h.p.noi/h.price).toFixed(1)+'%'))
   body.append(metrics)
@@ -258,7 +293,7 @@ $('brief').onclick=()=>{
  const picks=compare(b).filter(h=>saved.has(h.id))
  const summary=$('reviewSummary')
  summary.replaceChildren(node('p',(b.market||'Florida')+' · '+b.strategy+' · '+planName(b.down)+(b.capital?' · '+cash(+b.capital)+' available':'')))
- for(const h of picks)summary.append(node('p',h.city+' · '+h.type+' · '+cash(h.price)+' · '+useText(h)))
+ for(const h of picks)summary.append(node('p',channelName(h)+' · '+h.city+' · '+h.type+' · '+priceText(h)+' · '+useText(h)))
  if(!picks.length)summary.append(node('p','Use the heart on a property to include it here.'))
  $('confirmation').textContent=''
  try{
@@ -276,6 +311,7 @@ function preview(){
  const b={...defaults,...box},data=new FormData(reviewForm)
  const lines=['Hello InvestFloridaNow,','','I’d like help reviewing my Florida investment criteria.','',
  'Timeline: '+data.get('timeline'),
+ 'Source: '+sourceNames[b.channel||''],
  'Market: '+(b.market||'Open to suggestions'),
  'Property: '+(b.type||'Any type')+' · '+(b.beds||'Any')+' bedrooms · '+(b.condition||'Any condition'),
  'Use: '+b.strategy+' · '+b.stay+' nights · '+(b.hoa||'Any association')+' · '+(b.verify||'Verify rental rules'),
@@ -287,7 +323,7 @@ function preview(){
  lines.push('Support: '+(data.getAll('needs').join(', ')||'General review'))
  const picks=compare(b).filter(h=>saved.has(h.id))
  if(picks.length)lines.push('',feed?'RentCast snapshot '+feed.date:'Fictional examples I liked, for reference only:')
- for(const h of picks)lines.push('#'+(h.id+1)+' '+h.city+' '+h.type+' · '+h.beds+' bed · '+cash(h.price))
+ for(const h of picks)lines.push('#'+(h.meta?.ref||h.id+1)+' '+channelName(h)+' · '+h.city+' '+h.type+' · '+h.beds+' bed · '+priceText(h))
  lines.push('','Please reply to this email to discuss next steps.')
  $('preview').textContent=lines.join('\n')
 }
@@ -311,7 +347,7 @@ for(const field of [['price','Assumed price ($)',1,999999999],['rent','Monthly r
 function model(h){
  current=h
  fill(calc,{...box,price:h.price,rent:h.rent,target:6})
- $('scenario').textContent=h.city+' · '+h.type+' · '+(box.strategy||modes[0])+(feed?' · AVM '+cash(h.price)+' · Asking rent '+cash(h.rent):' · Fictional example')
+ $('scenario').textContent=h.city+' · '+h.type+' · '+(box.strategy||modes[0])+' · '+(feed?'':'Fictional example · ')+channelName(h)+' · '+priceText(h)+' · '+rentText(h)
  calculate()
  calc.parentElement.showModal()
  calc.parentElement.scrollTop=0
