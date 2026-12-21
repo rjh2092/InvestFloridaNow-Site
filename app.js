@@ -127,7 +127,7 @@ function save(data){
  $('examples').scrollIntoView()
 }
 form.onsubmit=e=>{e.preventDefault();save(values(form))}
-$('clear').onclick=()=>{saved.clear();try{localStorage.removeItem(reviewKey)}catch{};reviewForm.reset();document.getElementById('brief').textContent='Plan my review ↗︎';save({})}
+$('clear').onclick=()=>{saved.clear();try{localStorage.removeItem(reviewKey)}catch{};reviewForm.reset();document.getElementById('brief').textContent='Request a review ↗︎';save({})}
 $('menu').onclick=()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{if($('nav').classList.contains('open'))$('menu').click()}
 function duration(mode){return [365,90,3,7,3][modes.indexOf(mode)]}
@@ -198,8 +198,8 @@ function render(){
  $('savedOnly').textContent=only?'Show all homes':'Saved homes ('+saved.size+')'
  const list=$('list')
  list.replaceChildren()
- $('brief').textContent='Plan my review ↗︎'
- try{if(localStorage.getItem(reviewKey))$('brief').textContent='My review plan ↗︎'}catch{}
+ $('brief').textContent='Request a review ↗︎'
+ 
  const result=compare(b).filter(h=>only?saved.has(h.id):(!b.verify||(h.verified&&h.review.minimumStay<=+b.stay))&&((h.type==='Condotel')===(b.strategy===modes[4])))
  if(only)$('status').textContent='All saved homes · '+result.length
  if(!result.length)list.append(node('p',b.verify?'No documented matches for this strategy. Change Use verification to include unverified homes.':only?'No saved homes for this strategy.':'No homes for this strategy.','empty'))
@@ -265,17 +265,45 @@ $('brief').onclick=()=>{
   const data=JSON.parse(localStorage.getItem(reviewKey))
   if(data){reviewForm.elements.timeline.value=data.timeline;for(const el of reviewForm.querySelectorAll('input'))el.checked=data.needs.includes(el.value)}
  }catch{}
+ $('share').checked=false
+ $('shareLabel').hidden=!b.capital
+ preview()
  reviewForm.parentElement.showModal()
+ reviewForm.parentElement.scrollTop=0
 }
 $('exitReview').onclick=()=>reviewForm.parentElement.close()
-reviewForm.onsubmit=e=>{
- e.preventDefault()
+function preview(){
+ const b={...defaults,...box},data=new FormData(reviewForm)
+ const lines=['Hello InvestFloridaNow,','','I’d like help reviewing my Florida investment criteria.','',
+ 'Timeline: '+data.get('timeline'),
+ 'Market: '+(b.market||'Open to suggestions'),
+ 'Property: '+(b.type||'Any type')+' · '+(b.beds||'Any')+' bedrooms · '+(b.condition||'Any condition'),
+ 'Use: '+b.strategy+' · '+b.stay+' nights · '+(b.hoa||'Any association')+' · '+(b.verify||'Verify rental rules'),
+ 'Financing scenario: '+planName(b.down)]
+ if(b.capital&&$('share').checked)lines.push('Available cash: '+cash(+b.capital))
+ if(b.price)lines.push('Maximum price: '+cash(+b.price))
+ if(b.goal!=='')lines.push('Monthly cash flow goal: '+cash(+b.goal))
+ if(b.rent)lines.push('Minimum monthly gross: '+cash(+b.rent))
+ lines.push('Support: '+(data.getAll('needs').join(', ')||'General review'))
+ const picks=compare(b).filter(h=>saved.has(h.id))
+ if(picks.length)lines.push('',feed?'RentCast snapshot '+feed.date:'Fictional examples I liked, for reference only:')
+ for(const h of picks)lines.push('#'+(h.id+1)+' '+h.city+' '+h.type+' · '+h.beds+' bed · '+cash(h.price))
+ lines.push('','Please reply to this email to discuss next steps.')
+ $('preview').textContent=lines.join('\n')
+}
+reviewForm.oninput=preview
+$('store').onclick=()=>{
  const data=new FormData(reviewForm)
  try{
   localStorage.setItem(reviewKey,JSON.stringify({timeline:data.get('timeline'),needs:data.getAll('needs')}))
   $('confirmation').textContent='Saved on this device. Nothing was sent.'
-  $('brief').textContent='My review plan ↗︎'
  }catch{$('confirmation').textContent='Browser storage unavailable. Nothing was sent.'}
+}
+reviewForm.onsubmit=e=>{
+ e.preventDefault()
+ preview()
+ $('confirmation').textContent='Send from your email app to finish. If it did not open, use Preview request and email info.ifnus@gmail.com directly.'
+ location.href='mailto:info.ifnus@gmail.com?subject='+encodeURIComponent('Florida investment review | '+(box.market||'All markets'))+'&body='+encodeURIComponent($('preview').textContent)
 }
 const calc=$('model')
 let current
