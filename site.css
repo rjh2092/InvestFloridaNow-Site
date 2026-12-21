@@ -102,3 +102,55 @@ footer{font-size:12px}
 @media(max-width:370px){.brand{font-size:16px}#mine{font-size:11px}#quick .primary i{display:none}}
 #estimate{background:#edf4e4;padding:15px;border-radius:12px;font-size:14px;line-height:2}.home button{color:#237255;font-size:14px;padding:5px 0}
 @media(max-width:560px){.hero{background-image:linear-gradient(100deg,#032829d9,#04252659),url(coast.webp)}}
+[hidden]{display:none!important}
+#quick input{border:0;padding:2px 0;margin:0;color:#53615b}
+#quick input::placeholder{color:#53615b}
+dialog{width:min(600px,95%);max-height:92dvh}
+dialog details{padding:16px 0}
+dialog details[open] summary{margin-bottom:18px}
+dialog summary{font-weight:bold;font-size:16px}
+#count,.reason{padding:12px;border-radius:10px;background:#e7f2df;line-height:1.5}
+#save{margin-top:20px}
+.presets,.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}
+.presets button,.plans button,#choices button{padding:12px 5px;border-radius:9px;background:#f1f4ee;font-size:14px}
+.presets [aria-pressed=true],#choices [aria-pressed=true]{color:white;background:var(--ink)}
+#plan{padding:28px 32px;background:var(--ink);color:white;border-radius:19px}
+#plan h3{margin:6px 0;font:36px Georgia;letter-spacing:-1px}
+#plan p{color:#dceae3;font-size:14px}
+#plan small{color:var(--accent)}
+#plan .plans{margin:22px 0 0;gap:12px}
+.plans button{background:#ffffff12;color:white;flex-direction:column;gap:3px;padding:16px 4px;font-size:19px}
+.plans button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+#plan button small{color:inherit;font-weight:400;font-size:13px}
+#examples .tools{margin:14px 0}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.home{display:flex;flex-direction:column;gap:0;align-items:stretch;padding:0;border:1px solid #dce4dc;border-radius:19px;overflow:hidden}
+.photo{aspect-ratio:1.78;background:#dfece1 center/cover;position:relative}
+.photo small{position:absolute;left:13px;bottom:12px;border-radius:8px;background:#072727b8;color:white;padding:3px 8px;font-size:11px}
+.home .favorite{position:absolute;right:14px;top:14px;background:white;border-radius:50%;font-size:24px;line-height:1;width:40px;height:40px}
+.body{padding:20px;flex:1;display:flex;flex-direction:column}
+.body h3{margin:5px 0;line-height:1.2}
+.body p{font-size:14px}
+.metrics{margin:18px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.metrics small{font-size:13px}
+.metrics strong{font-size:19px}
+.reason{background:#fbefdc;color:#714115;font-size:13px;padding:9px 12px}
+.good{background:#e5f2da;color:var(--ink)}
+.body details{border:0;padding:13px 0 17px}
+.body summary,.body a{font-size:14px}
+.body a{display:block;text-decoration:underline}
+.home .outline{margin-top:auto;padding:11px}
+.empty{grid-column:1/-1;padding:24px;background:white}
+#rules label{display:block;margin:20px 0}
+textarea{width:100%;font:16px Arial;color:inherit;border-radius:13px;padding:16px;min-height:130px;display:block;margin-top:8px;border:1px solid var(--line)}
+#flags article{padding:18px;border-radius:12px;background:white;margin:10px 0;overflow-wrap:anywhere}
+#needs label{display:flex;align-items:center;gap:10px;padding:10px 0}
+#needs input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+#choices button{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin:7px 0;font-weight:400;gap:3px}
+#choices small{grid-column:1/-1}
+#estimate{margin-top:15px}
+#stay:not(:has(label:not([hidden]))){display:none}
+#stay{margin-bottom:15px}
+@media(max-width:1020px){#list{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){#quick label:nth-child(3){padding-left:6%}#quick{grid-template-columns:repeat(2,minmax(0,1fr))}.plans{grid-template-columns:1fr 1fr}#plan{padding:20px}.presets button{font-size:12px}.home .body{padding:15px}}
+@media(max-width:680px){#list{grid-template-columns:1fr}#rules .row{justify-content:start}#rules input{width:100px;display:block}#rules .primary{padding:15px}#examples .tools button{font-size:14px}.presets{grid-template-columns:1fr 1fr}#choices button{font-size:12px}.home .body{padding:20px}#estimate .row{gap:2px}#quick label span{gap:5px}}
